@@ -95,43 +95,92 @@
 
   /* 오른쪽 위 결과 카드 */
   #result-card {
-    top: 12px; right: 12px; width: 292px; padding: 9px 12px 10px;
+    top: 12px; right: 12px; width: 332px; padding: 8px 11px 9px;
+    max-height: calc(100vh - 24px); overflow-y: auto;
   }
-  .result-body { margin-top: 7px; }
+  .result-body { margin-top: 5px; }
   .select-grid {
-    display: grid; grid-template-columns: 1fr; gap: 5px; margin-bottom: 8px;
+    display: grid; grid-template-columns: 1fr; gap: 4px; margin-bottom: 6px;
   }
   .select-row {
     display: flex; align-items: center; gap: 6px;
   }
   .select-row label {
-    font-size: 11px; font-weight: 700; color: var(--teal); width: 52px; flex-shrink: 0;
+    font-size: 11px; font-weight: 700; color: var(--teal); width: 54px; flex-shrink: 0;
   }
   select {
     flex: 1; min-width: 0; width: 0; max-width: 100%;
-    font-family: inherit; font-size: 11.5px; color: var(--ink);
+    font-family: inherit; font-size: 11px; color: var(--ink);
     background: #fff; border: 1px solid rgba(15, 92, 92, 0.28);
     border-radius: 6px; padding: 3px 6px;
     overflow: hidden; text-overflow: ellipsis;
   }
   .section-box {
-    background: rgba(245, 250, 250, 0.85);
+    background: rgba(245, 250, 250, 0.88);
     border: 1px solid rgba(15, 92, 92, 0.12);
-    border-radius: 8px; padding: 7px 9px; margin-bottom: 6px;
+    border-radius: 8px; padding: 5px 8px; margin-bottom: 5px;
+  }
+  .section-head {
+    display: flex; align-items: center; justify-content: space-between; gap: 6px;
+    margin-bottom: 4px;
   }
   .section-title {
-    font-size: 11px; font-weight: 700; color: var(--teal); margin-bottom: 4px;
+    font-size: 11px; font-weight: 700; color: var(--teal); margin-bottom: 3px;
+  }
+  .section-head .section-title { margin-bottom: 0; }
+  .chart-legend {
+    display: flex; align-items: center; gap: 7px; font-size: 10px; color: var(--muted);
+    white-space: nowrap;
+  }
+  .lg-swatch {
+    display: inline-block; width: 11px; height: 2.5px; vertical-align: middle; margin-right: 3px;
+  }
+  .lg-swatch.dashed {
+    border-top: 2px dashed var(--orange); height: 0; background: transparent !important;
+  }
+  .big-metric-row {
+    display: flex; align-items: baseline; justify-content: space-between; gap: 6px;
+    margin-bottom: 4px;
   }
   .big-metric {
-    font-size: 20px; font-weight: 800; color: var(--teal); letter-spacing: -0.3px;
-    line-height: 1.2; margin-bottom: 3px;
+    font-size: 18px; font-weight: 800; color: var(--teal); letter-spacing: -0.3px;
+    line-height: 1.2;
   }
+  .big-diff {
+    font-size: 11px; font-weight: 700; white-space: nowrap;
+  }
+  .cmp-table {
+    width: 100%; border-collapse: collapse; font-size: 10.8px;
+  }
+  .cmp-table th {
+    font-weight: 700; color: var(--muted); padding: 1px 0 3px;
+    border-bottom: 1px solid rgba(15, 92, 92, 0.14); text-align: right;
+  }
+  .cmp-table th:first-child { text-align: left; }
+  .cmp-table th.col-play { color: var(--teal); }
+  .cmp-table th.col-cmp { color: var(--orange); }
+  .cmp-table td {
+    padding: 2px 0; text-align: right; font-variant-numeric: tabular-nums;
+  }
+  .cmp-table td:first-child { text-align: left; color: var(--muted); }
+  .cmp-table td.val-play { font-weight: 700; color: var(--ink); }
+  .cmp-table td.val-cmp { color: var(--muted); font-weight: 600; }
   .kv-line {
     display: flex; justify-content: space-between; gap: 8px;
-    font-size: 11.5px; padding: 1px 0;
+    font-size: 11px; padding: 1px 0;
   }
   .kv-line span:first-child { color: var(--muted); }
   .kv-line span:last-child { font-weight: 700; color: var(--ink); }
+  .mini-chart {
+    display: block; width: 100%; height: auto;
+    background: rgba(255, 255, 255, 0.72);
+    border: 1px solid rgba(15, 92, 92, 0.10);
+    border-radius: 6px; margin-top: 3px;
+  }
+  .chart-note {
+    font-size: 10px; color: var(--muted); margin-top: 2px;
+    display: flex; justify-content: space-between; gap: 6px;
+  }
   .judge-good { color: var(--green) !important; }
   .judge-bad { color: var(--red) !important; }
   .judge-eq { color: var(--teal) !important; }
@@ -178,7 +227,16 @@
     display: inline-block; width: 8px; height: 8px; border-radius: 2px;
     margin-right: 3px; vertical-align: middle;
   }
+  .source-line {
+    margin-top: 5px; padding-top: 4px;
+    border-top: 1px dashed rgba(15, 92, 92, 0.14);
+    font-size: 10px; color: var(--muted); text-align: center;
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  }
 
+  @media (max-width: 1180px) {
+    #result-card { max-height: calc(100vh - 112px); }
+  }
   @media (max-width: 960px) {
     #status-card, #intro-card { width: 248px; }
     #result-card {
@@ -223,17 +281,21 @@
   </div>
 </div>
 
-<!-- 오른쪽 위 결과 카드 (3절) -->
+<!-- 오른쪽 위 결과 카드 (3절 + 보상 버전 비교·그래프) -->
 <div id="result-card" class="card">
   <div class="card-head" id="result-toggle">
-    <span>📊 평가 결과</span>
+    <span>📊 평가 결과 · 버전 비교</span>
     <span class="card-toggle" id="result-toggle-txt">접기 ▴</span>
   </div>
   <div class="result-body">
     <div class="select-grid">
       <div class="select-row">
-        <label for="record-select">기록</label>
+        <label for="record-select">재생 기록</label>
         <select id="record-select"></select>
+      </div>
+      <div class="select-row">
+        <label for="compare-select">비교 기록</label>
+        <select id="compare-select"></select>
       </div>
       <div class="select-row">
         <label for="episode-select">에피소드</label>
@@ -242,25 +304,89 @@
     </div>
 
     <div class="section-box">
-      <div class="section-title">전체 평가 결과 (36판 평균)</div>
-      <div class="big-metric" id="ui-overall-profit">-</div>
-      <div class="kv-line"><span>평균 제시간 제공률</span><span id="ui-overall-ontime">-</span></div>
-      <div class="kv-line"><span>평균 최종 만족도</span><span id="ui-overall-sat">-</span></div>
-      <div class="kv-line"><span>평균 45 미만 일수</span><span id="ui-overall-lowdays">-</span></div>
+      <div class="section-title">전체 평가 비교 (36판 평균)</div>
+      <div class="big-metric-row">
+        <div class="big-metric" id="ui-overall-profit">-</div>
+        <div class="big-diff" id="ui-compare-diff">-</div>
+      </div>
+      <table class="cmp-table">
+        <thead>
+          <tr>
+            <th>지표</th>
+            <th class="col-play" id="ui-th-play">재생</th>
+            <th class="col-cmp" id="ui-th-cmp">비교</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>30일 평균 이익</td>
+            <td class="val-play" id="ui-cmp-profit-play">-</td>
+            <td class="val-cmp" id="ui-cmp-profit-cmp">-</td>
+          </tr>
+          <tr>
+            <td>평균 제시간 제공률</td>
+            <td class="val-play" id="ui-overall-ontime">-</td>
+            <td class="val-cmp" id="ui-cmp-ontime">-</td>
+          </tr>
+          <tr>
+            <td>평균 최종 만족도</td>
+            <td class="val-play" id="ui-overall-sat">-</td>
+            <td class="val-cmp" id="ui-cmp-sat">-</td>
+          </tr>
+          <tr>
+            <td>평균 45 미만 일수</td>
+            <td class="val-play" id="ui-overall-lowdays">-</td>
+            <td class="val-cmp" id="ui-cmp-lowdays">-</td>
+          </tr>
+          <tr>
+            <td>비 평균 할인 폭</td>
+            <td class="val-play" id="ui-overall-disc">-</td>
+            <td class="val-cmp" id="ui-cmp-disc">-</td>
+          </tr>
+        </tbody>
+      </table>
+      <div class="kv-line" style="margin-top:4px;padding-top:3px;border-top:1px dashed rgba(15,92,92,0.16);white-space:nowrap;">
+        <span>판별 기준(내 규칙 대비)</span>
+        <span id="ui-base-diff">-</span>
+      </div>
     </div>
 
     <div class="section-box">
-      <div class="section-title">판별 기준 (내가 정한 규칙 대비)</div>
-      <div class="kv-line"><span>기준 평균 이익</span><span id="ui-base-profit">-</span></div>
-      <div class="kv-line"><span>현재 기록 차이</span><span id="ui-base-diff">-</span></div>
+      <div class="section-head">
+        <div class="section-title">이번 에피소드 누적 이익</div>
+        <div class="chart-legend">
+          <span><i class="lg-swatch" style="background:var(--teal);"></i>재생</span>
+          <span><i class="lg-swatch dashed"></i>비교</span>
+        </div>
+      </div>
+      <canvas id="chart-cum-profit" class="mini-chart" width="302" height="78"></canvas>
+      <div class="kv-line" style="margin-top:3px;"><span>오늘까지 누적 이익</span><span id="ui-ep-profit">-</span></div>
+      <div class="kv-line"><span>오늘 할인 · 주문 / 제시간</span><span id="ui-ep-today">-</span></div>
+      <div class="kv-line"><span>만족도 변화</span><span id="ui-ep-sat">-</span></div>
     </div>
 
-    <div class="section-box" style="margin-bottom:0;">
-      <div class="section-title">이번 에피소드 (오늘까지 누적)</div>
-      <div class="kv-line"><span>누적 주문별 이익</span><span id="ui-ep-profit">-</span></div>
-      <div class="kv-line"><span>누적 보상</span><span id="ui-ep-reward">-</span></div>
-      <div class="kv-line"><span>오늘 할인 · 주문</span><span id="ui-ep-today">-</span></div>
-      <div class="kv-line"><span>제시간 제공률 · 만족도</span><span id="ui-ep-sat">-</span></div>
+    <div class="section-box">
+      <div class="section-head">
+        <div class="section-title">날마다 받은 보상 (재생 단독)</div>
+        <span style="font-size:10.5px;font-weight:700;color:var(--teal);" id="ui-ep-reward">-</span>
+      </div>
+      <canvas id="chart-daily-reward" class="mini-chart" width="302" height="68"></canvas>
+      <div class="chart-note">
+        <span id="ui-reward-chart-label">재생 기록 기준</span>
+        <span id="ui-today-reward">-</span>
+      </div>
+    </div>
+
+    <div class="section-box" id="learning-curve-box" style="margin-bottom:0;">
+      <div class="section-head">
+        <div class="section-title">학습 곡선 (재생 단독)</div>
+        <span style="font-size:10px;color:var(--muted);" id="ui-lc-label">50판 평균 보상</span>
+      </div>
+      <canvas id="chart-learning-curve" class="mini-chart" width="302" height="72"></canvas>
+      <div class="chart-note">
+        <span id="ui-lc-range">-</span>
+        <span id="ui-lc-points">-</span>
+      </div>
     </div>
   </div>
 </div>
@@ -290,6 +416,9 @@
     </div>
     <span id="ui-today-tags">평일</span>
   </div>
+  <div class="source-line">
+    외부 데이터 출처 : 고객 페르소나 Hugging Face nvidia/Nemotron-Personas-Korea · 과거 날씨 Open-Meteo · 공휴일 Python holidays
+  </div>
 </div>
 
 <script>
@@ -301,8 +430,11 @@
     manifest: null,
     personas: [],
     replays: {},
+    learningCurves: {},
+    recordMeta: {},
     baselineMeanProfit: null,
-    currentKey: "do_nothing",
+    currentKey: "ppo_v2",
+    compareKey: "ppo_v1",
     currentEpIdx: 0,
     currentDayIdx: 0,
     minuteOfDay: 7 * 60,
@@ -347,6 +479,38 @@
 
   // 숫자 포맷
   const fmtWon = (n) => Math.round(n).toLocaleString("ko-KR") + "원";
+  const fmtMan = (n) => (n / 10000).toFixed(1) + "만";
+  const fmtReward = (n) => (Math.abs(n) >= 1000 ? fmtWon(n) : n.toFixed(2) + "점");
+
+  function parseLearningCurveCsv(text) {
+    const lines = text.trim().split(/\r?\n/);
+    if (lines.length < 2) return [];
+    const header = lines[0].split(",");
+    const idxStep = header.indexOf("timesteps");
+    const idxEpRew = header.indexOf("episode_reward");
+    const idxRollRew = header.indexOf("rolling_mean_reward");
+    const out = [];
+    for (let i = 1; i < lines.length; i++) {
+      const parts = lines[i].split(",");
+      if (parts.length < header.length) continue;
+      out.push({
+        timesteps: Number(parts[idxStep]),
+        epReward: Number(parts[idxEpRew]),
+        rollReward: Number(parts[idxRollRew]),
+      });
+    }
+    return out;
+  }
+
+  function shortRecordName(key) {
+    if (key === "ppo_v2") return "v2";
+    if (key === "ppo_v1") return "v1";
+    if (key === "custom_busy_aware") return "내 규칙";
+    if (key === "do_nothing") return "안 함";
+    if (key === "always_max") return "최대";
+    if (key === "random") return "무작위";
+    return key;
+  }
 
   // 결정적 시드 난수 (날짜별 손님 배치 일관성)
   function mulberry32(seed) {
@@ -495,14 +659,32 @@
     document.getElementById("ui-reward-formula").textContent = state.manifest.reward_formula;
 
     const recSelect = document.getElementById("record-select");
+    const cmpSelect = document.getElementById("compare-select");
     recSelect.innerHTML = "";
+    cmpSelect.innerHTML = "";
     for (const rec of state.manifest.records) {
+      state.recordMeta[rec.key] = rec;
       const r = await fetch(rec.file);
       state.replays[rec.key] = await r.json();
-      const opt = document.createElement("option");
-      opt.value = rec.key;
-      opt.textContent = rec.label;
-      recSelect.appendChild(opt);
+      if (rec.learning_curve) {
+        try {
+          const lcRes = await fetch(rec.learning_curve);
+          if (lcRes.ok) {
+            state.learningCurves[rec.key] = parseLearningCurveCsv(await lcRes.text());
+          }
+        } catch (err) {
+          console.warn("학습 곡선 로드 실패:", rec.learning_curve, err);
+        }
+      }
+      const opt1 = document.createElement("option");
+      opt1.value = rec.key;
+      opt1.textContent = rec.label;
+      recSelect.appendChild(opt1);
+
+      const opt2 = document.createElement("option");
+      opt2.value = rec.key;
+      opt2.textContent = rec.label;
+      cmpSelect.appendChild(opt2);
     }
 
     // 판별 기준 평균 이익 계산 (내가 정한 규칙)
@@ -512,13 +694,23 @@
       state.baselineMeanProfit = eps.reduce((s, e) => s + e.total_profit, 0) / eps.length;
     }
 
-    // 기본 선택: 지금 실제 운영 방식(do_nothing) (URL 파라미터가 있으면 해당 시점으로 이동)
+    // 기본 선택: 재생 기록 = 최신 수정 보상(v2, v3 있으면 v3), 비교 기록 = 초기 보상(v1)
     const params = new URLSearchParams(window.location.search);
     const qRec = params.get("record");
+    const qCmp = params.get("compare");
     state.currentKey = (qRec && state.replays[qRec])
       ? qRec
-      : (state.replays["do_nothing"] ? "do_nothing" : state.manifest.records[0].key);
+      : (state.replays["ppo_v3"] ? "ppo_v3"
+        : state.replays["ppo_v2"] ? "ppo_v2"
+        : state.replays["ppo_v1"] ? "ppo_v1"
+        : state.manifest.records[0].key);
+    state.compareKey = (qCmp && state.replays[qCmp])
+      ? qCmp
+      : (state.replays["ppo_v1"] ? "ppo_v1"
+        : state.replays[baseKey] ? baseKey
+        : state.manifest.records[0].key);
     recSelect.value = state.currentKey;
+    cmpSelect.value = state.compareKey;
     populateEpisodeDropdown();
     const qDay = params.get("day");
     selectDay(qDay !== null ? Number(qDay) : 0, true);
@@ -538,11 +730,256 @@
   function getCurrentReplay() {
     return state.replays[state.currentKey];
   }
+  function getCompareReplay() {
+    return state.replays[state.compareKey] || getCurrentReplay();
+  }
   function getCurrentEpisode() {
     return getCurrentReplay().episodes[state.currentEpIdx];
   }
+  function getCompareEpisode() {
+    const cmp = getCompareReplay();
+    const curEp = getCurrentEpisode();
+    const matched = cmp.episodes.find((e) => e.episode_id === curEp.episode_id);
+    return matched || cmp.episodes[Math.min(state.currentEpIdx, cmp.episodes.length - 1)];
+  }
   function getCurrentDay() {
     return getCurrentEpisode().days[state.currentDayIdx];
+  }
+
+  function computeReplaySummary(replay) {
+    const eps = replay.episodes;
+    const n = eps.length;
+    const meanProfit = eps.reduce((s, e) => s + e.total_profit, 0) / n;
+    const meanOntime = eps.reduce((s, e) => s + e.avg_ontime_rate, 0) / n;
+    const meanSat = eps.reduce((s, e) => s + e.final_satisfaction, 0) / n;
+    const meanLow = eps.reduce((s, e) => s + e.low_sat_days, 0) / n;
+    let rainySum = 0, rainyCnt = 0;
+    for (const ep of eps) {
+      for (const d of ep.days) {
+        if (d.weather_score === 1) {
+          rainySum += d.discount_rate;
+          rainyCnt += 1;
+        }
+      }
+    }
+    const meanRainyDisc = rainyCnt > 0 ? (rainySum / rainyCnt) * 100 : 0;
+    return { meanProfit, meanOntime, meanSat, meanLow, meanRainyDisc };
+  }
+
+  function setupChartCanvas(canvasEl) {
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const cssW = canvasEl.clientWidth || Number(canvasEl.getAttribute("width")) || 296;
+    const cssH = Number(canvasEl.getAttribute("height")) || 76;
+    if (canvasEl.width !== Math.round(cssW * dpr) || canvasEl.height !== Math.round(cssH * dpr)) {
+      canvasEl.width = Math.round(cssW * dpr);
+      canvasEl.height = Math.round(cssH * dpr);
+    }
+    const c = canvasEl.getContext("2d");
+    c.setTransform(dpr, 0, 0, dpr, 0, 0);
+    c.clearRect(0, 0, cssW, cssH);
+    return { c, w: cssW, h: cssH };
+  }
+
+  function drawCumProfitChart() {
+    const el = document.getElementById("chart-cum-profit");
+    const { c, w, h } = setupChartCanvas(el);
+    const epPlay = getCurrentEpisode();
+    const epCmp = getCompareEpisode();
+    const n = epPlay.days.length;
+
+    const playSeries = [];
+    const cmpSeries = [];
+    let s1 = 0, s2 = 0;
+    for (let i = 0; i < n; i++) {
+      s1 += epPlay.days[i].daily_profit / 10000;
+      s2 += (epCmp.days[i] ? epCmp.days[i].daily_profit : 0) / 10000;
+      playSeries.push(s1);
+      cmpSeries.push(s2);
+    }
+
+    const padL = 38, padR = 12, padT = 8, padB = 18;
+    const pw = w - padL - padR;
+    const ph = h - padT - padB;
+    const maxV = Math.max(...playSeries, ...cmpSeries, 10) * 1.06;
+    const xOf = (i) => padL + (i / Math.max(1, n - 1)) * pw;
+    const yOf = (v) => padT + ph - (v / maxV) * ph;
+
+    // 가로 보조선
+    c.strokeStyle = "rgba(15, 92, 92, 0.10)";
+    c.lineWidth = 1;
+    for (const frac of [0, 0.5, 1]) {
+      const yy = padT + ph * (1 - frac);
+      c.beginPath(); c.moveTo(padL, yy); c.lineTo(w - padR, yy); c.stroke();
+    }
+    c.fillStyle = "#52606d";
+    c.font = "9.5px 'Malgun Gothic', sans-serif";
+    c.textAlign = "right"; c.textBaseline = "middle";
+    c.fillText(Math.round(maxV) + "만", padL - 5, padT + 2);
+    c.fillText(Math.round(maxV / 2) + "만", padL - 5, padT + ph / 2);
+    c.fillText("0", padL - 5, padT + ph - 1);
+
+    c.textBaseline = "top";
+    c.textAlign = "left";
+    c.fillText("1일", padL + 2, padT + ph + 4);
+    c.textAlign = "center";
+    c.fillText("15일", xOf(Math.floor((n - 1) / 2)), padT + ph + 4);
+    c.textAlign = "right";
+    c.fillText(n + "일", w - padR, padT + ph + 4);
+
+    // 현재 날짜 세로선
+    const cx = xOf(state.currentDayIdx);
+    c.strokeStyle = "rgba(15, 92, 92, 0.28)";
+    c.setLineDash([2, 2]);
+    c.beginPath(); c.moveTo(cx, padT); c.lineTo(cx, padT + ph); c.stroke();
+    c.setLineDash([]);
+
+    // 비교 기록 점선 (주황)
+    c.strokeStyle = "#d97706";
+    c.lineWidth = 1.6;
+    c.setLineDash([4, 3]);
+    c.beginPath();
+    cmpSeries.forEach((v, i) => (i === 0 ? c.moveTo(xOf(i), yOf(v)) : c.lineTo(xOf(i), yOf(v))));
+    c.stroke();
+    c.setLineDash([]);
+
+    // 재생 기록 실선 (진한 틸)
+    c.strokeStyle = "#0f5c5c";
+    c.lineWidth = 2.0;
+    c.beginPath();
+    playSeries.forEach((v, i) => (i === 0 ? c.moveTo(xOf(i), yOf(v)) : c.lineTo(xOf(i), yOf(v))));
+    c.stroke();
+
+    // 오늘 위치 점 표시
+    const drawDot = (x, y, col) => {
+      c.fillStyle = col;
+      c.beginPath(); c.arc(x, y, 3, 0, Math.PI * 2); c.fill();
+    };
+    drawDot(cx, yOf(cmpSeries[state.currentDayIdx]), "#d97706");
+    drawDot(cx, yOf(playSeries[state.currentDayIdx]), "#0f5c5c");
+  }
+
+  function drawDailyRewardChart() {
+    const el = document.getElementById("chart-daily-reward");
+    const { c, w, h } = setupChartCanvas(el);
+    const ep = getCurrentEpisode();
+    const vals = ep.days.map((d) => d.reward);
+    const n = vals.length;
+
+    const padL = 38, padR = 12, padT = 8, padB = 17;
+    const pw = w - padL - padR;
+    const ph = h - padT - padB;
+    const minV = Math.min(0, ...vals);
+    const maxV = Math.max(0.5, ...vals) * 1.08;
+    const span = Math.max(1e-6, maxV - minV);
+    const yOf = (v) => padT + ph - ((v - minV) / span) * ph;
+    const zeroY = yOf(0);
+
+    // 보조선
+    c.strokeStyle = "rgba(15, 92, 92, 0.12)";
+    c.lineWidth = 1;
+    c.beginPath(); c.moveTo(padL, padT); c.lineTo(w - padR, padT); c.stroke();
+    c.beginPath(); c.moveTo(padL, zeroY); c.lineTo(w - padR, zeroY); c.stroke();
+
+    c.fillStyle = "#52606d";
+    c.font = "9.5px 'Malgun Gothic', sans-serif";
+    c.textAlign = "right"; c.textBaseline = "middle";
+    const fmtTick = (v) => (Math.abs(maxV) >= 1000 ? Math.round(v / 10000) + "만" : v.toFixed(1));
+    c.fillText(fmtTick(maxV), padL - 5, padT + 2);
+    c.fillText("0", padL - 5, zeroY - 1);
+
+    const stepW = pw / n;
+    const barW = Math.max(2, stepW * 0.68);
+    vals.forEach((v, i) => {
+      const bx = padL + i * stepW + (stepW - barW) / 2;
+      const by = yOf(v);
+      const isCur = i === state.currentDayIdx;
+      const isPenalizedLast = i === n - 1 && v < (ep.days[i].daily_profit / 100000) - 0.05 && Math.abs(v) < 1000;
+      c.fillStyle = isCur ? "#1b8a4b" : (v < 0 || isPenalizedLast ? "#c93838" : "rgba(15, 92, 92, 0.58)");
+      const top = Math.min(by, zeroY);
+      const bh = Math.max(1.5, Math.abs(by - zeroY));
+      c.fillRect(bx, top, barW, bh);
+    });
+
+    c.fillStyle = "#52606d";
+    c.textBaseline = "top";
+    c.textAlign = "left";
+    c.fillText("1일", padL + 2, padT + ph + 4);
+    c.textAlign = "center";
+    c.fillText("15일", padL + stepW * 14.5, padT + ph + 4);
+    c.textAlign = "right";
+    c.fillText(n + "일", w - padR, padT + ph + 4);
+  }
+
+  function drawLearningCurveChart() {
+    const box = document.getElementById("learning-curve-box");
+    const pts = state.learningCurves[state.currentKey];
+    if (!pts || pts.length === 0) {
+      box.style.display = "none";
+      return;
+    }
+    box.style.display = "block";
+    const el = document.getElementById("chart-learning-curve");
+    const { c, w, h } = setupChartCanvas(el);
+
+    const padL = 38, padR = 12, padT = 8, padB = 17;
+    const pw = w - padL - padR;
+    const ph = h - padT - padB;
+
+    const maxStep = pts[pts.length - 1].timesteps || 1;
+    const rollVals = pts.map((p) => p.rollReward);
+    const lo = Math.floor((Math.min(...rollVals) - 0.5) * 2) / 2;
+    const hi = Math.ceil((Math.max(...rollVals) + 0.5) * 2) / 2;
+    const span = Math.max(0.5, hi - lo);
+    const xOf = (s) => padL + (s / maxStep) * pw;
+    const yOf = (v) => padT + ph - ((v - lo) / span) * ph;
+
+    c.strokeStyle = "rgba(15, 92, 92, 0.10)";
+    c.lineWidth = 1;
+    for (const frac of [0, 0.5, 1]) {
+      const yy = padT + ph * (1 - frac);
+      c.beginPath(); c.moveTo(padL, yy); c.lineTo(w - padR, yy); c.stroke();
+    }
+    c.fillStyle = "#52606d";
+    c.font = "9.5px 'Malgun Gothic', sans-serif";
+    c.textAlign = "right"; c.textBaseline = "middle";
+    c.fillText(hi.toFixed(1), padL - 5, padT + 2);
+    c.fillText(((hi + lo) / 2).toFixed(1), padL - 5, padT + ph / 2);
+    c.fillText(lo.toFixed(1), padL - 5, padT + ph - 1);
+
+    c.textBaseline = "top";
+    c.textAlign = "left";
+    c.fillText("0", padL + 2, padT + ph + 4);
+    c.textAlign = "center";
+    c.fillText(Math.round(maxStep / 2000) + "k", padL + pw / 2, padT + ph + 4);
+    c.textAlign = "right";
+    c.fillText(Math.round(maxStep / 1000) + "k", w - padR, padT + ph + 4);
+
+    // 판별 보상 옅은 배경선
+    c.strokeStyle = "rgba(15, 92, 92, 0.16)";
+    c.lineWidth = 0.8;
+    c.beginPath();
+    pts.forEach((p, i) => {
+      const yy = Math.max(padT, Math.min(padT + ph, yOf(p.epReward)));
+      if (i === 0) c.moveTo(xOf(p.timesteps), yy);
+      else c.lineTo(xOf(p.timesteps), yy);
+    });
+    c.stroke();
+
+    // 50판 이동평균 보상 선 (진한 틸)
+    c.strokeStyle = "#0f5c5c";
+    c.lineWidth = 1.9;
+    c.beginPath();
+    pts.forEach((p, i) => {
+      if (i === 0) c.moveTo(xOf(p.timesteps), yOf(p.rollReward));
+      else c.lineTo(xOf(p.timesteps), yOf(p.rollReward));
+    });
+    c.stroke();
+
+    const firstRoll = pts[Math.min(2, pts.length - 1)].rollReward;
+    const lastRoll = pts[pts.length - 1].rollReward;
+    document.getElementById("ui-lc-label").textContent = `${shortRecordName(state.currentKey)} 50판 평균 보상`;
+    document.getElementById("ui-lc-range").textContent = `시작 ${firstRoll.toFixed(2)} → 끝 ${lastRoll.toFixed(2)}`;
+    document.getElementById("ui-lc-points").textContent = `${pts.length}개 점`;
   }
 
   function populateEpisodeDropdown() {
@@ -563,32 +1000,47 @@
 
   function updateOverallStats() {
     const replay = getCurrentReplay();
-    const eps = replay.episodes;
-    const n = eps.length;
-    const meanProfit = eps.reduce((s, e) => s + e.total_profit, 0) / n;
-    const meanOntime = eps.reduce((s, e) => s + e.avg_ontime_rate, 0) / n;
-    const meanSat = eps.reduce((s, e) => s + e.final_satisfaction, 0) / n;
-    const meanLow = eps.reduce((s, e) => s + e.low_sat_days, 0) / n;
+    const cmpReplay = getCompareReplay();
+    const sPlay = computeReplaySummary(replay);
+    const sCmp = computeReplaySummary(cmpReplay);
 
-    document.getElementById("ui-overall-profit").textContent = fmtWon(meanProfit);
-    document.getElementById("ui-overall-ontime").textContent = (meanOntime * 100).toFixed(1) + "%";
-    document.getElementById("ui-overall-sat").textContent = meanSat.toFixed(1) + "점";
-    document.getElementById("ui-overall-lowdays").textContent = meanLow.toFixed(2) + "일";
+    document.getElementById("ui-overall-profit").textContent = fmtWon(sPlay.meanProfit);
+    document.getElementById("ui-th-play").textContent = `재생(${shortRecordName(state.currentKey)})`;
+    document.getElementById("ui-th-cmp").textContent = `비교(${shortRecordName(state.compareKey)})`;
+
+    document.getElementById("ui-cmp-profit-play").textContent = fmtWon(sPlay.meanProfit);
+    document.getElementById("ui-cmp-profit-cmp").textContent = fmtWon(sCmp.meanProfit);
+    document.getElementById("ui-overall-ontime").textContent = (sPlay.meanOntime * 100).toFixed(2) + "%";
+    document.getElementById("ui-cmp-ontime").textContent = (sCmp.meanOntime * 100).toFixed(2) + "%";
+    document.getElementById("ui-overall-sat").textContent = sPlay.meanSat.toFixed(1) + "점";
+    document.getElementById("ui-cmp-sat").textContent = sCmp.meanSat.toFixed(1) + "점";
+    document.getElementById("ui-overall-lowdays").textContent = sPlay.meanLow.toFixed(2) + "일";
+    document.getElementById("ui-cmp-lowdays").textContent = sCmp.meanLow.toFixed(2) + "일";
+    document.getElementById("ui-overall-disc").textContent = sPlay.meanRainyDisc.toFixed(2) + "%";
+    document.getElementById("ui-cmp-disc").textContent = sCmp.meanRainyDisc.toFixed(2) + "%";
+
+    const cmpDiff = sPlay.meanProfit - sCmp.meanProfit;
+    const cmpDiffEl = document.getElementById("ui-compare-diff");
+    const cmpSign = cmpDiff > 0 ? "+" : "";
+    cmpDiffEl.textContent = `비교 대비 ${cmpSign}${fmtWon(cmpDiff)}`;
+    cmpDiffEl.className = "big-diff " + (cmpDiff > 1 ? "judge-good" : cmpDiff < -1 ? "judge-bad" : "judge-eq");
+
     document.getElementById("ui-playing-record").textContent = "재생 중 : " + replay.policy_label;
+    const meta = state.recordMeta[state.currentKey];
+    document.getElementById("ui-reward-formula").textContent =
+      (meta && meta.reward_formula) ? meta.reward_formula : state.manifest.reward_formula;
 
-    const baseEl = document.getElementById("ui-base-profit");
     const diffEl = document.getElementById("ui-base-diff");
     if (state.baselineMeanProfit !== null) {
-      baseEl.textContent = fmtWon(state.baselineMeanProfit);
-      const diff = meanProfit - state.baselineMeanProfit;
+      const diff = sPlay.meanProfit - state.baselineMeanProfit;
       const sign = diff > 0 ? "+" : "";
-      diffEl.textContent = `${sign}${fmtWon(diff)}`;
+      diffEl.textContent = `${sign}${fmtWon(diff)} (${fmtMan(state.baselineMeanProfit)})`;
       diffEl.className = diff > 1 ? "judge-good" : diff < -1 ? "judge-bad" : "judge-eq";
     } else {
-      baseEl.textContent = "기준 기록 없음";
-      diffEl.textContent = "-";
+      diffEl.textContent = "기준 기록 없음";
       diffEl.className = "";
     }
+    drawLearningCurveChart();
   }
 
   function buildDayStrip() {
@@ -613,20 +1065,28 @@
 
   function updateEpisodeTodayPanel() {
     const ep = getCurrentEpisode();
+    const cmpEp = getCompareEpisode();
     const d = getCurrentDay();
-    let cumProfit = 0, cumReward = 0;
+    let cumProfit = 0, cmpCumProfit = 0, cumReward = 0;
     for (let i = 0; i <= state.currentDayIdx; i++) {
       cumProfit += ep.days[i].daily_profit;
+      cmpCumProfit += cmpEp.days[i] ? cmpEp.days[i].daily_profit : 0;
       cumReward += ep.days[i].reward;
     }
     document.getElementById("ui-date").textContent = `${d.date} (${d.weekday})`;
     document.getElementById("ui-day-badge").textContent = `${d.day} / ${state.manifest.episode_days}일`;
-    document.getElementById("ui-ep-profit").textContent = fmtWon(cumProfit);
-    document.getElementById("ui-ep-reward").textContent = fmtWon(cumReward);
+    const epDiff = cumProfit - cmpCumProfit;
+    const epSign = epDiff > 0 ? "+" : "";
+    document.getElementById("ui-ep-profit").textContent = `${fmtWon(cumProfit)} (${epSign}${fmtMan(epDiff)})`;
+    document.getElementById("ui-ep-reward").textContent = `누적 ${fmtReward(cumReward)}`;
     document.getElementById("ui-ep-today").textContent =
-      `할인 ${Math.round(d.discount_rate * 100)}% · ${d.total_orders.toFixed(0)}잔`;
+      `${Math.round(d.discount_rate * 100)}% · ${d.total_orders.toFixed(0)}잔 / ${(d.ontime_rate * 100).toFixed(0)}%`;
     document.getElementById("ui-ep-sat").textContent =
-      `${(d.ontime_rate * 100).toFixed(1)}% · ${d.satisfaction_before.toFixed(0)}→${d.satisfaction_after.toFixed(0)}점`;
+      `${d.satisfaction_before.toFixed(0)} → ${d.satisfaction_after.toFixed(0)}점`;
+    document.getElementById("ui-reward-chart-label").textContent =
+      `재생(${shortRecordName(state.currentKey)}) 단독`;
+    document.getElementById("ui-today-reward").textContent =
+      `오늘(${d.day}일차) ${fmtReward(d.reward)}`;
 
     const tags = [];
     if (d.is_weekend) tags.push("주말(+20%)");
@@ -638,6 +1098,8 @@
 
     const cells = document.querySelectorAll(".day-cell");
     cells.forEach((c, idx) => c.classList.toggle("current", idx === state.currentDayIdx));
+    drawCumProfitChart();
+    drawDailyRewardChart();
   }
 
   // 페르소나 기반 하루 손님·배달 오토바이 생성
@@ -801,6 +1263,11 @@
     state.currentKey = e.target.value;
     populateEpisodeDropdown();
     selectDay(0, true);
+  });
+  document.getElementById("compare-select").addEventListener("change", (e) => {
+    state.compareKey = e.target.value;
+    updateOverallStats();
+    updateEpisodeTodayPanel();
   });
   document.getElementById("episode-select").addEventListener("change", (e) => {
     state.currentEpIdx = Number(e.target.value);

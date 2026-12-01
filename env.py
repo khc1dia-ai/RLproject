@@ -273,9 +273,6 @@ class CafeDiscountEnv(gym.Env):
             )
         )
 
-        # 보상 계산 (reward.py v1 사용)
-        reward = reward_module.compute_reward(daily_profit)
-
         self.day_offset += 1
         terminated = self.day_offset >= config.EPISODE_DAYS
         truncated = False
@@ -283,6 +280,13 @@ class CafeDiscountEnv(gym.Env):
             self.current_busy_cinema = int(
                 self.np_random.random() < BUSY_CINEMA_DAILY_PROB
             )
+
+        # 보상 계산 (reward.py v2 사용)
+        reward = reward_module.compute_reward(
+            daily_profit=daily_profit,
+            satisfaction=self.satisfaction,
+            terminated=terminated,
+        )
 
         info = {
             "date": row["date"],

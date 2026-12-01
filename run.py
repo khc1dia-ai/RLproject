@@ -12,6 +12,7 @@ from stable_baselines3.common.env_checker import check_env
 
 import check
 import env as env_module
+import reward as reward_module
 import simulate
 import train
 
@@ -20,9 +21,6 @@ RUNS_DIR = Path("results/runs")
 HISTORY_PATH = Path("results/run_history.csv")
 HISTORY_COLUMNS = ["date", "run_type", "success_metric", "memo"]
 SANITY_RUN_NAME = "sanity_check"
-TRAIN_TEST_RUN_NAME = "train_v1_test"
-TRAIN_MAIN_RUN_NAME = "train_v1_main"
-EVAL_V1_RUN_NAME = "eval_v1"
 
 ENV_ASSUMPTION_NAMES = (
     "BASE_BUY_RATE",
@@ -95,13 +93,13 @@ def save_train_snapshot(run_dir: Path, summary: dict) -> None:
     save_common_snapshot(run_dir)
 
 
-def save_eval_v1_snapshot(run_dir: Path) -> None:
+def save_eval_snapshot(run_dir: Path, summary_path: Path, model_path: Path) -> None:
     if simulate.LOGS_DIR.exists():
         shutil.copytree(simulate.LOGS_DIR, run_dir / "logs")
-    if simulate.SUMMARY_V1_PATH.exists():
-        shutil.copy2(simulate.SUMMARY_V1_PATH, run_dir / simulate.SUMMARY_V1_PATH.name)
-    if simulate.MODEL_V1_PATH.exists():
-        shutil.copy2(simulate.MODEL_V1_PATH, run_dir / simulate.MODEL_V1_PATH.name)
+    if summary_path.exists():
+        shutil.copy2(summary_path, run_dir / summary_path.name)
+    if model_path.exists():
+        shutil.copy2(model_path, run_dir / model_path.name)
     save_common_snapshot(run_dir)
 
 
@@ -151,15 +149,18 @@ def run_data_and_sanity_check() -> None:
 
 
 def run_train_menu(mode: str) -> None:
+    ver = reward_module.REWARD_VERSION
     is_test = mode == "test"
     steps = train.TEST_TIMESTEPS if is_test else train.MAIN_TIMESTEPS
     label = (
-        "2. 정책 학습 (시험 학습 v1)" if is_test else "3. 정책 학습 (본 학습 v1)"
+        f"2. 정책 학습 (시험 학습 {ver})"
+        if is_test
+        else f"3. 정책 학습 (본 학습 {ver})"
     )
-    run_name = TRAIN_TEST_RUN_NAME if is_test else TRAIN_MAIN_RUN_NAME
+    run_name = f"train_{ver}_test" if is_test else f"train_{ver}_main"
 
     print(f"\n[1/2] {label} 실행 ({steps:,} 스텝)...")
-    summary = train.run_training(mode=mode, total_timesteps=steps)
+    summary = train.run_training(mode=mode, total_timesteps=steps, version=ver)
 
     print("\n[2/2] 실행 스냅샷 폴더 및 이력(run_history.csv) 저장...")
     date_str, run_dir = make_unique_run_dir(run_name)
@@ -175,45 +176,65 @@ def run_train_menu(mode: str) -> None:
         success_metric=metric_summary,
         memo=(
             f"folder={run_dir.as_posix()} | algo={summary['algorithm']} | "
-            f"device={summary['device']}"
+            f"device={summary['device']} | reward={ver}"
         ),
     )
     print(f"\n완료! 실행 기록 폴더: {run_dir}")
     print(f"이력 파일: {HISTORY_PATH}")
 
 
-def run_eval_v1_menu() -> None:
-    print("\n[1/2] 학습된 v1 정책과 시험 규칙 4종 비교 평가 (2025년 36판)...")
-    results = simulate.evaluate_v1()
-    by_key = {r["key"]: float(r["avg_30d_profit"]) for r in results}
-    metric_summary = (
-        f"ppo_v1={by_key['ppo_v1']:,.0f}원 | "
-        f"custom={by_key['custom_busy_aware']:,.0f}원 | "
-        f"do_nothing={by_key['do_nothing']:,.0f}원"
-    )
+def run_eval_menu() -> None:
+    ver = reward_module.REWARD_VERSION
+    if ver == "v2" and simulate.MODEL_V2_PATH.exists():
+        print("\n[1/2] 학습된 v2 정책과 v1·시험 규칙 4종 비교 평가 (2025년 36판)...")
+        results = simulate.evaluate_v2()
+        by_key = {r["key"]: float(r["avg_30d_profit"]) for r in results}
+        metric_summary = (
+            f"ppo_v2={by_key['ppo_v2']:,.0f}원 | "
+            f"ppo_v1={by_key.get('ppo_v1', 0.0):,.0f}원 | "
+            f"custom={by_key['custom_busy_aware']:,.0f}원"
+        )
+        summary_path = simulate.SUMMARY_V2_PATH
+        model_path = simulate.MODEL_V2_PATH
+        run_name = "eval_v2"
+        run_type = "4. 학습된 정책 평가 (v2 vs v1)"
+    else:
+        print("\n[1/2] 학습된 v1 정책과 시험 규칙 4종 비교 평가 (2025년 36판)...")
+        results = simulate.evaluate_v1()
+        by_key = {r["key"]: float(r["avg_30d_profit"]) for r in results}
+        metric_summary = (
+            f"ppo_v1={by_key['ppo_v1']:,.0f}원 | "
+            f"custom={by_key['custom_busy_aware']:,.0f}원 | "
+            f"do_nothing={by_key['do_nothing']:,.0f}원"
+        )
+        summary_path = simulate.SUMMARY_V1_PATH
+        model_path = simulate.MODEL_V1_PATH
+        run_name = "eval_v1"
+        run_type = "4. 학습된 정책 평가 (v1)"
 
     print("\n[2/2] 실행 스냅샷 폴더 및 이력(run_history.csv) 저장...")
-    date_str, run_dir = make_unique_run_dir(EVAL_V1_RUN_NAME)
-    save_eval_v1_snapshot(run_dir)
+    date_str, run_dir = make_unique_run_dir(run_name)
+    save_eval_snapshot(run_dir, summary_path, model_path)
     append_run_history(
         date_str=date_str,
-        run_type="4. 학습된 정책 평가 (v1)",
+        run_type=run_type,
         success_metric=metric_summary,
-        memo=f"folder={run_dir.as_posix()} | model={simulate.MODEL_V1_PATH.as_posix()}",
+        memo=f"folder={run_dir.as_posix()} | model={model_path.as_posix()}",
     )
     print(f"\n완료! 실행 기록 폴더: {run_dir}")
     print(f"이력 파일: {HISTORY_PATH}")
 
 
 def main() -> None:
+    ver = reward_module.REWARD_VERSION
     if len(sys.argv) > 1:
         choice = sys.argv[1].strip()
     else:
         print("=== 강화학습 프로젝트 실행 메뉴 ===")
         print("1. 가상 데이터 생성과 환경 타당성 검증")
-        print("2. 정책 학습 (시험 학습 - 1분 안쪽)")
-        print("3. 정책 학습 (본 학습 - 307,200스텝)")
-        print("4. 학습된 정책 평가 (v1 vs 시험 규칙 4종)")
+        print(f"2. 정책 학습 (시험 학습 {ver} - 1분 안쪽)")
+        print(f"3. 정책 학습 (본 학습 {ver} - 307,200스텝)")
+        print(f"4. 학습된 정책 평가 ({ver} vs 시험 규칙 4종)")
         print("0. 종료")
         choice = input("번호를 입력하세요: ").strip()
 
@@ -224,7 +245,7 @@ def main() -> None:
     elif choice == "3":
         run_train_menu("main")
     elif choice == "4":
-        run_eval_v1_menu()
+        run_eval_menu()
     elif choice == "0":
         print("종료합니다.")
     else:

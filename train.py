@@ -208,7 +208,7 @@ def save_learning_curve_png(
         linewidth=2.0,
         label=f"최근 {ROLLING_WINDOW_EPISODES}판 이동평균",
     )
-    ax1.set_ylabel("30일 누적 보상 (1 = 10만 원)")
+    ax1.set_ylabel(f"30일 누적 보상 ({reward_module.REWARD_VERSION})")
     ax1.grid(True, alpha=0.3)
     ax1.legend(loc="lower right")
 
@@ -230,19 +230,22 @@ def save_learning_curve_png(
     plt.close(fig)
 
 
-def _output_paths(mode: str) -> tuple[Path, Path, Path, Path]:
-    if mode == "test":
-        return (
-            Path("results/learning_curve_v1_test.png"),
-            Path("results/learning_curve_v1_test.csv"),
-            Path("results/models/v1_test"),
-            Path("results/experience_sample_v1_test.csv"),
-        )
-    return CURVE_PNG_PATH, CURVE_CSV_PATH, MODEL_PATH, EXPERIENCE_CSV_PATH
+def _output_paths(mode: str, version: str | None = None) -> tuple[Path, Path, Path, Path]:
+    ver = version or reward_module.REWARD_VERSION
+    suffix = f"{ver}_test" if mode == "test" else ver
+    return (
+        Path(f"results/learning_curve_{suffix}.png"),
+        Path(f"results/learning_curve_{suffix}.csv"),
+        Path(f"results/models/{suffix}"),
+        Path(f"results/experience_sample_{suffix}.csv"),
+    )
 
 
-def run_training(mode: str, total_timesteps: int) -> dict[str, Any]:
-    curve_png_path, curve_csv_path, model_path, exp_csv_path = _output_paths(mode)
+def run_training(
+    mode: str, total_timesteps: int, version: str | None = None
+) -> dict[str, Any]:
+    ver = version or reward_module.REWARD_VERSION
+    curve_png_path, curve_csv_path, model_path, exp_csv_path = _output_paths(mode, ver)
     base_env = CafeDiscountEnv(start_date=None)
     wrapped_env = TrainingRecordWrapper(
         base_env, max_experience_steps=EXPERIENCE_SAMPLE_STEPS
@@ -305,6 +308,7 @@ def run_training(mode: str, total_timesteps: int) -> dict[str, Any]:
 
     summary = {
         "mode": mode,
+        "version": ver,
         "algorithm": ALGORITHM_NAME,
         "device": DEVICE,
         "train_period": f"{config.TRAIN_DATA_START_DATE} ~ {config.TRAIN_DATA_END_DATE}",

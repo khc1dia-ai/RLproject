@@ -5,3 +5,7 @@ date,run_type,success_metric,memo
 2026-11-26 00:44:43,1. 가상 데이터 생성과 환경 타당성 검증,"custom=6,560,956원 | do_nothing=6,476,338원 | always_max=6,410,355원",folder=results/runs/20261126_004443_sanity_check | check=PASS | check_env=PASS
 2026-11-26 01:04:36,4. 학습된 정책 평가 (v1),"ppo_v1=6,598,987원 | custom=6,560,956원 | do_nothing=6,476,338원",folder=results/runs/20261126_010436_eval_v1 | model=results/models/v1.zip
 2026-11-26 01:05:12,2. 정책 학습 (시험 학습 v1),"train_last50=6,635,758원 | steps=20,480 | time=14.9s",folder=results/runs/20261126_010512_train_v1_test | algo=PPO | device=cpu
+2026-12-02 00:26:43,2. 정책 학습 (시험 학습 v2),"train_last50=6,631,309원 | steps=20,480 | time=12.1s",folder=results/runs/20261202_002643_train_v2_test | algo=PPO | device=cpu | reward=v2
+2026-12-02 00:34:29,3. 정책 학습 (본 학습 v2),"train_last50=6,699,731원 | steps=307,200 | time=174.2s",folder=results/runs/20261202_003429_train_v2_main | algo=PPO | device=cpu | reward=v2
+2026-12-02 00:38:35,3. 정책 학습 (본 학습 v2),"train_last50=6,699,731원 | steps=307,200 | time=187.3s",folder=results/runs/20261202_003835_train_v2_main | algo=PPO | device=cpu | reward=v2
+2026-12-02 00:39:04,4. 학습된 정책 평가 (v2 vs v1),"ppo_v2=6,597,137원 | ppo_v1=6,598,987원 | custom=6,560,956원",folder=results/runs/20261202_003904_eval_v2 | model=results/models/v2.zip

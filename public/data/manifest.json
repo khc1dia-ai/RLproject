@@ -7,7 +7,7 @@
   "capacity_limit": 265,
   "low_sat_threshold": 45,
   "baseline_key": "custom_busy_aware",
-  "reward_formula": "v1 : 하루 주문별 이익(원) ÷ 100,000",
+  "reward_formula": "v2 : 이익÷10만 − 월말 45↓ 벌점",
   "records": [
     {
       "key": "do_nothing",
@@ -32,7 +32,16 @@
     {
       "key": "ppo_v1",
       "label": "학습된 정책 v1 (PPO, CPU)",
-      "file": "data/replay_ppo_v1.json"
+      "file": "data/replay_ppo_v1.json",
+      "learning_curve": "data/learning_curve_v1.csv",
+      "reward_formula": "v1 : 하루 주문별 이익(원) ÷ 100,000"
+    },
+    {
+      "key": "ppo_v2",
+      "label": "학습된 정책 v2 (PPO, CPU)",
+      "file": "data/replay_ppo_v2.json",
+      "learning_curve": "data/learning_curve_v2.csv",
+      "reward_formula": "v2 : 이익÷10만 − 월말 45↓ 벌점"
     }
   ]
 }
