@@ -646,12 +646,16 @@
     ctx.closePath();
   }
 
-  // 데이터 로드
+  // 데이터 로드 (웹 루트 기준 경로: /data/...)
+  const toWebPath = (p) => (p.startsWith("/") || p.startsWith("http") ? p : "/" + p.replace(/^\.?\//, ""));
+
   async function loadAllData() {
     const [mRes, pRes] = await Promise.all([
-      fetch("data/manifest.json"),
-      fetch("data/personas_summary.json"),
+      fetch("/data/manifest.json"),
+      fetch("/data/personas_summary.json"),
     ]);
+    if (!mRes.ok) throw new Error(`/data/manifest.json (${mRes.status})`);
+    if (!pRes.ok) throw new Error(`/data/personas_summary.json (${pRes.status})`);
     state.manifest = await mRes.json();
     state.personas = await pRes.json();
 
@@ -664,11 +668,13 @@
     cmpSelect.innerHTML = "";
     for (const rec of state.manifest.records) {
       state.recordMeta[rec.key] = rec;
-      const r = await fetch(rec.file);
+      const recUrl = toWebPath(rec.file);
+      const r = await fetch(recUrl);
+      if (!r.ok) throw new Error(`${recUrl} (${r.status})`);
       state.replays[rec.key] = await r.json();
       if (rec.learning_curve) {
         try {
-          const lcRes = await fetch(rec.learning_curve);
+          const lcRes = await fetch(toWebPath(rec.learning_curve));
           if (lcRes.ok) {
             state.learningCurves[rec.key] = parseLearningCurveCsv(await lcRes.text());
           }

@@ -352,12 +352,31 @@ def export_manifest(
         "low_sat_threshold": config.LOW_SATISFACTION_THRESHOLD,
         "baseline_key": "custom_busy_aware",
         "reward_formula": (
-            "v2 : 하루 이익 ÷ 100,000 − 마지막 날 45점 미만 시 0.20×(45−만족도)"
+            "v2 : 이익÷10만 − 월말 45↓ 벌점"
             if reward_module.REWARD_VERSION == "v2"
             else "v1 : 하루 주문별 이익(원) ÷ 100,000"
         ),
         "records": [
-            {"key": k, "label": lbl, "file": f"data/replay_{k}.json"}
+            {
+                "key": k,
+                "label": lbl,
+                "file": f"/data/replay_{k}.json",
+                **(
+                    {
+                        "learning_curve": "/data/learning_curve_v1.csv",
+                        "reward_formula": "v1 : 하루 주문별 이익(원) ÷ 100,000",
+                    }
+                    if k == "ppo_v1"
+                    else (
+                        {
+                            "learning_curve": "/data/learning_curve_v2.csv",
+                            "reward_formula": "v2 : 이익÷10만 − 월말 45↓ 벌점",
+                        }
+                        if k == "ppo_v2"
+                        else {}
+                    )
+                ),
+            }
             for k, lbl, _ in target_policies
         ],
     }

@@ -12,35 +12,35 @@
     {
       "key": "do_nothing",
       "label": "아무것도 안 함 (항상 0%)",
-      "file": "data/replay_do_nothing.json"
+      "file": "/data/replay_do_nothing.json"
     },
     {
       "key": "always_max",
       "label": "매일 최대로 행동 (비 오는 날 10%)",
-      "file": "data/replay_always_max.json"
+      "file": "/data/replay_always_max.json"
     },
     {
       "key": "random",
       "label": "무작위 (0%·5%·10% 무작위)",
-      "file": "data/replay_random.json"
+      "file": "/data/replay_random.json"
     },
     {
       "key": "custom_busy_aware",
       "label": "내가 정한 규칙 (혼잡도·만족도 반영, 가정)",
-      "file": "data/replay_custom_busy_aware.json"
+      "file": "/data/replay_custom_busy_aware.json"
     },
     {
       "key": "ppo_v1",
       "label": "학습된 정책 v1 (PPO, CPU)",
-      "file": "data/replay_ppo_v1.json",
-      "learning_curve": "data/learning_curve_v1.csv",
+      "file": "/data/replay_ppo_v1.json",
+      "learning_curve": "/data/learning_curve_v1.csv",
       "reward_formula": "v1 : 하루 주문별 이익(원) ÷ 100,000"
     },
     {
       "key": "ppo_v2",
       "label": "학습된 정책 v2 (PPO, CPU)",
-      "file": "data/replay_ppo_v2.json",
-      "learning_curve": "data/learning_curve_v2.csv",
+      "file": "/data/replay_ppo_v2.json",
+      "learning_curve": "/data/learning_curve_v2.csv",
       "reward_formula": "v2 : 이익÷10만 − 월말 45↓ 벌점"
     }
   ]
